@@ -82,6 +82,7 @@ power-nap-timer/
 | Home Page HTML | `≤ 40 KB` gzipped | Fast initial paint |
 | Mobile LCP | `≤ 1.8 s` | Hero H1 + definition + instrument shell in static HTML |
 | CLS | `0.000` | Tabular numerals (`JetBrains Mono`) prevent timer jitter |
+| Mobile Ergonomics | `0` horizontal overflow | Tested at `320px`, `375×812`, `390×844`, `768×1024`, `1440×900`, `200%` zoom, `44×44px` tap targets |
 | Timer Drift Accuracy | `< 250 ms` over 90 min | Wall-clock `Date.now()` target timestamp check, never `setInterval` tick counting |
 | Accessibility | `0` axe-core violations | Verified across `/`, `/nsdr`, `/nap-calculator`, and spoke pages |
 

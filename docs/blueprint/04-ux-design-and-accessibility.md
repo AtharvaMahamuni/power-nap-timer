@@ -34,38 +34,52 @@ Used exclusively inside the in-product **Nap / NSDR Phase Timeline** (matching `
 
 ---
 
-## 2. Hero & Core Instrument UX
+## 2. Clean, Minimal Instrument UX (Progressive Disclosure)
 
-Above the fold on `/` and every timer page:
-1. **Top Navigation (`64px`):** Brand mark (`powernaptimer.com`), concise links: `Timers`, `NSDR`, `Ambient`, `Nap Calculator`, `Guides`.
-2. **Editorial Header:** Concise H1 + one-sentence definition (renders immediately in static HTML for `< 1.5s` LCP).
-3. **The Nap Instrument Card (`#ffffff`, `1px solid #e6e5e0`, `12px` radius):**
-   - **Mode Switcher:** `[ Power Nap ]` · `[ Coffee Nap ]` · `[ Guided NSDR ]`
-   - **Preset Chips:** `10m` · `15m` · `20m` · `26m NASA` · `90m Cycle` · `Custom`
-   - **Fall-Asleep Buffer:** `0m` · `+5m` · `+10m` · `+15m`
-   - **Large Tabular Countdown (`JetBrains Mono`)** + live **`Wake at HH:MM`** indicator
-   - **Session Phase Timeline Bar** (horizontal segmented bar showing Buffer → Rest → Gentle Wake Ramp)
-   - **Primary CTA (`#f54e00`):** `Start 20-Min Power Nap` (transforms to `Pause` / `+5m` / `End` when running)
-   - **Compact Ambient Mixer Drawer/Grid:** Individual sliders for `Brown Noise`, `Pink Noise`, `Rain`, `Ocean`, `Wind`, `Fireplace`, plus `Wake Sound` selector (`Singing Bowl`, `Dawn Bells`, `Birdsong`) and `Test Wake Tone` button.
+To prevent decision fatigue for a tired user, the entire experience uses **one shared instrument card** with **two distinct states**:
+
+### 2.1 Setup State ("3 Decisions Above the Fold")
+On load, the first viewport (`100dvh`) shows only the concise H1, one-line definition, and one instrument card containing three immediate decisions:
+1. **Mode Switcher:** `[ Nap ]` · `[ Coffee Nap ]` · `[ NSDR ]` (morphs the single card in place; never three stacked dashboards).
+2. **One-Tap Presets:** `10m` · `15m` · `20m` · `26m NASA` · `90m` · `Custom` (switches to `10m` · `20m` · `30m` in NSDR mode).
+3. **1-Tap Sound Strip + Single Primary CTA (`#f54e00`):**
+   - Sound chips (`Off` · `Brown` · `Rain` · `Ocean` · `Mix ▾`) cover ~90% of sessions in one tap. Multi-layer volume sliders and `Wake Sound` selection remain collapsed inside `Mix ▾` until opened.
+   - `Fall-Asleep Buffer` (`+5m buffer ▾`) sits quietly inline beneath the `JetBrains Mono` countdown and `Wake at HH:MM` preview.
+   - Only **one `#f54e00` Cursor Orange CTA** appears on screen (`Start 20-Min Power Nap`).
+
+### 2.2 Resting State ("Quiet Mode")
+Once started, configuration chrome (preset rows, mode tabs, buffer pills) collapses cleanly away so only **4 elements** remain visible:
+1. Large `JetBrains Mono` countdown (`tabular-nums`) + `Wake at HH:MM`
+2. Thin horizontal **Session Phase Timeline Bar** (Buffer → Active Rest → Gentle Wake Ramp)
+3. Active audio pill (`Rain · 40%` — tap to mute/unmute)
+4. Three calm secondary controls: `Pause`, `Dim Screen`, `End`
+
+### 2.3 Below-the-Fold SEO Discipline
+All educational copy, sleep-stage comparison tables, and FAQs sit strictly **below a `1px` hairline divider** beneath the initial viewport—keeping search richness high without cluttering the timer.
 
 ---
 
-## 3. Rest-Friendly Screen & Mobile Ergonomics
+## 3. Mobile-First Optimization & Touch Ergonomics
 
-1. **Optional "Lights-Out Rest Curtain" Mode:**
-   - During a nap in a dim room, even a warm cream screen emits light.
-   - Tapping **"Dim Screen (Rest Mode)"** fades a subtle low-luminance `#161511` / `#000000` curtain over the viewport showing only minimal muted progress & wake time, with a clear `"Tap anywhere or press Esc to wake display"` hint.
-   - Respects user choice—never forces full-screen lock without user action.
+PowerNapTimer is designed mobile-first (`375px–430px` phones) and scales up to desktop rather than shrinking a desktop dashboard down:
 
-2. **Screen Wake Lock API (`navigator.wakeLock`):**
-   - Optional toggle (default **ON** when timer starts, if supported by browser) prevents desktop/mobile screen sleep so browser audio timers aren't suspended mid-nap.
-   - Displays honest status badge (`Screen Stay-Awake: Active` / `Unavailable in background tab`).
-
-3. **Media Session API (`navigator.mediaSession`):**
-   - Registers session title (`"20-Min Power Nap — Rain & Brown Noise"` or `"20-Min Guided NSDR"`), artwork, play/pause handlers, and remaining time so users can pause/resume directly from iOS/Android lock screens or headphone buttons.
-
-4. **Honest Backup Alarm Notice:**
-   - Clearly notes under mobile viewports: *"Mobile browsers can suspend background audio if you lock the screen or switch apps. Keep this tab visible (use Dim Screen mode) or set a phone alarm backup for hard deadlines."*
+1. **First-Screen Fit (`100dvh` Mobile Target):**
+   - On `375×812` and `390×844` viewports, the compact header, H1, countdown, preset chips, sound strip, and primary CTA fit inside the initial screen height with **zero vertical scrolling required to start a nap**.
+   - Top navigation collapses cleanly into a lightweight single-row bar or drawer without pushing the timer below the fold.
+2. **Thumb-Zone & Touch Targets:**
+   - Primary **Start / Pause** CTA is full-width (`48px–52px` height) positioned in the lower thumb zone of the instrument card on `< 640px` screens.
+   - Every preset chip, sound pill, and control meets **`44×44px` minimum tap target** sizing with `8px` gaps to prevent mis-taps when drowsy.
+   - Range sliders (`24px+` visual thumb, `44px` hit area, `touch-action: none` on active drag) prevent accidental vertical page scrolling while adjusting volume.
+3. **Mobile Bottom-Sheet Drawers (`Mix ▾` & `+5m Buffer ▾`):**
+   - On mobile (`< 640px`), tapping `Mix ▾` or `Custom` opens a clean hairline-bordered bottom sheet (`env(safe-area-inset-bottom)` padded, dismissible via swipe/tap-outside/`Esc`) instead of expanding a tall vertical list of sliders.
+4. **Safe-Area, Viewport & Overflow Discipline:**
+   - Uses `100dvh`, `env(safe-area-inset-top)`, and `env(safe-area-inset-bottom)` for iOS Dynamic Island / home indicator clearance.
+   - Horizontal preset rows support clean wrapping or snap-scroll without ever causing document horizontal overflow (`overflow-x: clip`, tested down to `320px` width and `200%` text zoom).
+5. **Mobile Rest-Friendly Hardware Integration:**
+   - **OLED Lights-Out Rest Curtain:** Tapping `Dim Screen` engages an ultra-low-luminance `#000000` / `#161511` overlay showing only dim progress & wake time, cutting glare and OLED battery draw while keeping the browser tab alive (`Wake Lock`). Clear hint: `"Tap anywhere or press Esc to wake display"`.
+   - **Screen Wake Lock API (`navigator.wakeLock`):** Active by default during a session (when supported) with automatic re-acquisition on `visibilitychange` and a subtle status indicator (`Stay-Awake: Active`).
+   - **Media Session API (`navigator.mediaSession`):** Registers session title, remaining duration, and Play/Pause handlers for iOS/Android lock-screen and earbud controls.
+   - **Honest Mobile Backup Notice:** Displays a concise note on mobile viewports: *"Mobile browsers can suspend background audio if you lock the screen or switch apps. Keep this tab visible (use Dim Screen mode) or set a phone alarm backup for hard deadlines."*
 
 ---
 
