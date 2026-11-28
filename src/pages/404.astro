@@ -1,0 +1,28 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { withBase } from '../lib/url';
+---
+
+<BaseLayout
+  title="Page Not Found | PowerNapTimer"
+  description="The requested page could not be found on PowerNapTimer."
+  currentPath="/404"
+  noindex={true}
+>
+  <section class="hero-band">
+    <div class="container" style="text-align:center;max-width:560px;">
+      <h1 class="hero-h1">Page not found</h1>
+      <p class="hero-definition" style="margin-bottom:24px;">
+        That timer or guide route does not exist. Jump straight back into a power nap or guided NSDR session below.
+      </p>
+      <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
+        <a class="btn-primary" style="width:auto;display:inline-flex;align-items:center;" href={withBase('/')}>
+          20-Min Power Nap
+        </a>
+        <a class="btn-secondary" style="display:inline-flex;align-items:center;" href={withBase('/nsdr')}>
+          Guided NSDR
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

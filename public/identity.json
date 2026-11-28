@@ -1,0 +1,11 @@
+{
+  "brand": "PowerNapTimer",
+  "domain": "powernaptimer.com",
+  "stagingPagesUrl": "https://atharvamahamuni.github.io/power-nap-timer/",
+  "author": {
+    "name": "Atharva Mahamuni",
+    "handle": "@athmatwt"
+  },
+  "sourceRepository": "https://github.com/AtharvaMahamuni/power-nap-timer",
+  "privacyClaim": "All timers, procedural Web Audio synthesis, NSDR guidance cues, and user preferences run locally in the browser via localStorage. No server accounts or telemetry."
+}

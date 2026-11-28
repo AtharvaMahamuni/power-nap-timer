@@ -1,0 +1,95 @@
+---
+import { withBase } from '../lib/url';
+import { computeNapWindows } from '../engine/timer-machine';
+
+const initialWindows = computeNapWindows(Date.now(), 5);
+---
+
+<div class="instrument-card" id="nap-calculator">
+  <div style="display:grid;gap:14px;">
+    <div style="display:grid;grid-template-columns:1fr;gap:12px;">
+      <div>
+        <label class="slider-label" for="calc-latency" style="display:block;margin-bottom:6px;">
+          How long does it take you to fall asleep?
+        </label>
+        <div style="display:flex;gap:8px;align-items:center;">
+          <input
+            id="calc-latency"
+            type="range"
+            min="0"
+            max="25"
+            value="5"
+            style="flex:1;"
+          />
+          <span class="telemetry-val" id="calc-latency-val" style="min-width:64px;text-align:right;">
+            5 min
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <div id="calc-results" style="display:grid;gap:10px;margin-top:6px;">
+      {initialWindows.map((win) => (
+        <div
+          class="telemetry-card"
+          style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;"
+        >
+          <div>
+            <div style="font-weight:500;color:var(--ink);">{win.label}</div>
+            <div style="font-size:13px;color:var(--body);">{win.note}</div>
+          </div>
+          <div style="display:flex;align-items:center;gap:10px;">
+            <span class="telemetry-val" style="font-size:16px;">Wake {win.wakeFormatted}</span>
+            <a
+              class="mini-link-btn"
+              href={`${withBase(win.href)}?m=${win.minutes}&b=${win.bufferMinutes}`}
+            >
+              Start
+            </a>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</div>
+
+<script>
+  import { computeNapWindows } from '../engine/timer-machine';
+
+  const slider = document.getElementById('calc-latency') as HTMLInputElement | null;
+  const valEl = document.getElementById('calc-latency-val');
+  const resultsEl = document.getElementById('calc-results');
+  const base = import.meta.env.BASE_URL || '/';
+  const normalizedBase = base.endsWith('/') ? base : `${base}/`;
+
+  function buildHref(href: string, mins: number, buf: number): string {
+    const clean = href.startsWith('/') ? href.slice(1) : href;
+    const withTrail = clean.endsWith('/') ? clean : `${clean}/`;
+    return `${normalizedBase}${withTrail}?m=${mins}&b=${buf}`;
+  }
+
+  function render(): void {
+    if (!slider || !valEl || !resultsEl) return;
+    const latency = Number(slider.value) || 0;
+    valEl.textContent = `${latency} min`;
+    const windows = computeNapWindows(Date.now(), latency);
+    resultsEl.innerHTML = windows
+      .map(
+        (w) => `
+      <div class="telemetry-card" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;">
+        <div>
+          <div style="font-weight:500;color:var(--ink);">${w.label}</div>
+          <div style="font-size:13px;color:var(--body);">${w.note}</div>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px;">
+          <span class="telemetry-val" style="font-size:16px;">Wake ${w.wakeFormatted}</span>
+          <a class="mini-link-btn" href="${buildHref(w.href, w.minutes, w.bufferMinutes)}">Start</a>
+        </div>
+      </div>`
+      )
+      .join('');
+  }
+
+  slider?.addEventListener('input', render);
+  render();
+</script>

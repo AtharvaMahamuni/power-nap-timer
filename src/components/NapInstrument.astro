@@ -1,0 +1,313 @@
+---
+import type { InstrumentInitConfig } from '../data/pages';
+import {
+  NAP_PRESETS,
+  NSDR_PROTOCOLS,
+  SOUND_CHANNELS,
+  WAKE_TONES,
+} from '../data/presets';
+import { formatDuration } from '../engine/timer-machine';
+
+export interface Props {
+  init: InstrumentInitConfig;
+}
+
+const { init } = Astro.props;
+const initialSeconds = (init.minutes + (init.mode === 'nsdr' ? 0 : init.bufferMinutes)) * 60;
+const initialClock = formatDuration(initialSeconds);
+const isNsdr = init.mode === 'nsdr';
+---
+
+<div
+  class="instrument-card"
+  id="nap-instrument"
+  data-state="idle"
+  data-init={JSON.stringify(init)}
+>
+  <div class="setup-only">
+    <div class="mode-tabs" role="tablist" aria-label="Rest mode">
+      <button
+        type="button"
+        class="mode-tab"
+        role="tab"
+        data-mode="nap"
+        aria-selected={init.mode === 'nap' ? 'true' : 'false'}
+      >
+        Power Nap
+      </button>
+      <button
+        type="button"
+        class="mode-tab"
+        role="tab"
+        data-mode="coffee"
+        aria-selected={init.mode === 'coffee' ? 'true' : 'false'}
+      >
+        Coffee Nap
+      </button>
+      <button
+        type="button"
+        class="mode-tab"
+        role="tab"
+        data-mode="nsdr"
+        aria-selected={init.mode === 'nsdr' ? 'true' : 'false'}
+      >
+        Guided NSDR
+      </button>
+    </div>
+  </div>
+
+  <div class="clock-stage">
+    <div class="phase-badge" data-phase-badge>
+      {isNsdr ? 'Guided NSDR' : init.mode === 'coffee' ? 'Coffee Nap' : 'Ready'}
+    </div>
+    <p class="clock-readout" data-clock aria-live="off">{initialClock}</p>
+    <div class="clock-meta">
+      <span data-wake-time>Wake time updates live</span>
+      <button
+        type="button"
+        class="inline-pill-btn setup-only"
+        data-open-buffer
+        hidden={isNsdr}
+        aria-label="Set fall-asleep buffer"
+      >
+        {init.bufferMinutes > 0 ? `+${init.bufferMinutes}m buffer ▾` : '+0m buffer ▾'}
+      </button>
+      <button
+        type="button"
+        class="inline-pill-btn running-only"
+        data-mute-pill
+        aria-label="Toggle ambient audio mute"
+      >
+        Sound
+      </button>
+    </div>
+  </div>
+
+  <div class="timeline-wrap" aria-label="Session phase timeline">
+    <div class="timeline-track" data-timeline-track></div>
+    <div class="timeline-progress-wrap">
+      <div class="timeline-progress-fill" data-timeline-fill></div>
+    </div>
+    <div class="timeline-labels" data-timeline-labels>
+      <span>Settle</span>
+      <span>Active Rest</span>
+      <span>Gentle Wake</span>
+    </div>
+  </div>
+
+  <div class="setup-only control-section" data-nap-presets hidden={isNsdr}>
+    <div class="chip-grid">
+      {NAP_PRESETS.map((preset) => (
+        <button
+          type="button"
+          class="chip-btn"
+          data-preset-min={preset.minutes}
+          aria-pressed={!isNsdr && preset.minutes === init.minutes ? 'true' : 'false'}
+        >
+          {preset.shortLabel}
+        </button>
+      ))}
+      <button type="button" class="chip-btn" data-open-custom>
+        Custom
+      </button>
+    </div>
+  </div>
+
+  <div class="setup-only control-section" data-nsdr-presets hidden={!isNsdr}>
+    <div class="chip-grid chip-grid--nsdr">
+      {NSDR_PROTOCOLS.map((prot) => (
+        <button
+          type="button"
+          class="chip-btn"
+          data-nsdr-id={prot.id}
+          aria-pressed={isNsdr && prot.id === (init.nsdrId ?? 'nsdr-20') ? 'true' : 'false'}
+        >
+          {prot.shortLabel}
+        </button>
+      ))}
+    </div>
+  </div>
+
+  <div class="setup-only" data-coffee-prep-row hidden={init.mode !== 'coffee'}>
+    <label class="nsdr-options" style="justify-content: flex-start; gap: 8px; cursor: pointer;">
+      <input type="checkbox" data-coffee-prep-check checked={init.mode === 'coffee'} />
+      <span>Include 2-minute caffeine prep countdown before nap</span>
+    </label>
+  </div>
+
+  <div class="inline-notice inline-notice--warn" data-inertia-banner hidden>
+    <div data-inertia-msg></div>
+    <div class="inline-notice-actions">
+      <button type="button" class="mini-link-btn" data-switch-26>Switch to 26m NASA</button>
+      <button type="button" class="mini-link-btn" data-switch-90>Switch to 90m Cycle</button>
+    </div>
+  </div>
+
+  <div class="inline-notice" data-late-notice hidden>
+    Resting after 4:00 PM can lighten nighttime sleep pressure. Consider Guided NSDR for zero impact on tonight’s sleep.
+  </div>
+
+  <div class="nsdr-cue-box" data-nsdr-box hidden={!isNsdr}>
+    <p class="nsdr-cue-stage" data-nsdr-stage>Stage: Settle</p>
+    <p class="nsdr-cue-text" data-nsdr-cue>
+      Press Start to begin your guided Non-Sleep Deep Rest session with soft stage chimes.
+    </p>
+    <div class="nsdr-options setup-only">
+      <label style="display:inline-flex;align-items:center;gap:6px;cursor:pointer;">
+        <input type="checkbox" data-voice-toggle checked />
+        <span>Spoken voice cues (browser speech)</span>
+      </label>
+      <details>
+        <summary style="cursor:pointer;color:var(--ink);font-weight:500;">Transcript</summary>
+        <div data-nsdr-transcript style="margin-top:8px;font-size:13px;color:var(--body);"></div>
+      </details>
+    </div>
+  </div>
+
+  <div class="setup-only sound-strip" aria-label="Quick soundscape selector">
+    <span class="sound-strip-label">Sound</span>
+    <button type="button" class="sound-chip" data-sound-preset="off" aria-pressed={init.sound === 'off' ? 'true' : 'false'}>Off</button>
+    <button type="button" class="sound-chip" data-sound-preset="brown-noise" aria-pressed={init.sound === 'brown-noise' ? 'true' : 'false'}>Brown</button>
+    <button type="button" class="sound-chip" data-sound-preset="rain" aria-pressed={init.sound === 'rain' ? 'true' : 'false'}>Rain</button>
+    <button type="button" class="sound-chip" data-sound-preset="ocean" aria-pressed={init.sound === 'ocean' ? 'true' : 'false'}>Ocean</button>
+    <button type="button" class="sound-chip" data-open-mix>Mix ▾</button>
+  </div>
+
+  <div class="cta-row setup-only">
+    <button type="button" class="btn-primary" data-start>
+      {isNsdr ? `Start ${init.minutes}-Min NSDR` : init.mode === 'coffee' ? 'Start Coffee Nap' : `Start ${init.minutes}-Min Nap`}
+    </button>
+  </div>
+
+  <div class="running-only active-only">
+    <button type="button" class="btn-secondary" data-skip-prep hidden style="width:100%;margin-top:10px;">
+      Finished coffee — Start 20m Nap Now
+    </button>
+    <div class="running-actions">
+      <button type="button" class="btn-secondary" data-pause>Pause</button>
+      <button type="button" class="btn-secondary" data-dim>Dim Screen</button>
+      <button type="button" class="btn-secondary" data-end>End</button>
+    </div>
+  </div>
+
+  <div class="completed-only">
+    <div class="inline-notice" style="text-align:center;">
+      Session complete — gentle wake chime active.
+    </div>
+    <div class="post-wake-actions">
+      <button type="button" class="btn-secondary" data-snooze>+5m Snooze</button>
+      <button type="button" class="btn-primary" data-restart>Done / Reset</button>
+    </div>
+  </div>
+
+  <div class="status-bar">
+    <span><span class="status-dot" data-wake-dot></span><span data-wake-text>Screen stay-awake: Ready</span></span>
+    <span>Keys: Space · M · D</span>
+  </div>
+
+  <p class="mobile-caveat">
+    Mobile tip: browsers may pause background tabs if your screen locks. Keep this tab open in <strong>Dim Screen</strong> mode or keep a phone alarm backup for strict deadlines.
+  </p>
+</div>
+
+<!-- Mix & Wake Tone Bottom-Sheet Drawer -->
+<div class="drawer-backdrop" id="mix-drawer" hidden role="dialog" aria-modal="true" aria-labelledby="mix-drawer-title">
+  <div class="drawer-panel">
+    <div class="drawer-head">
+      <h2 class="drawer-title" id="mix-drawer-title">Ambient Mixer &amp; Wake Tone</h2>
+      <button type="button" class="inline-pill-btn" data-close-drawer>Done</button>
+    </div>
+    <div style="display:grid;gap:4px;">
+      {SOUND_CHANNELS.map((ch) => (
+        <div class="slider-row">
+          <label class="slider-label" for={`slider-${ch.id}`}>{ch.label}</label>
+          <input
+            id={`slider-${ch.id}`}
+            type="range"
+            min="0"
+            max="100"
+            value="0"
+            data-slider={ch.id}
+            aria-label={`${ch.label} volume`}
+          />
+          <span class="slider-val" data-slider-val={ch.id}>0%</span>
+        </div>
+      ))}
+    </div>
+    <div style="margin-top:16px;padding-top:14px;border-top:1px solid var(--hairline);">
+      <label class="slider-label" for="wake-tone-select" style="display:block;margin-bottom:8px;">
+        Gentle Wake Ramp Sound (30s fade-in)
+      </label>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <select id="wake-tone-select" class="select-input" style="flex:1;min-width:180px;">
+          {WAKE_TONES.map((tone) => (
+            <option value={tone.id}>{tone.label}</option>
+          ))}
+        </select>
+        <button type="button" class="btn-secondary" id="preview-wake-btn">
+          Test Wake Tone
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Fall-Asleep Buffer Bottom-Sheet Drawer -->
+<div class="drawer-backdrop" id="buffer-drawer" hidden role="dialog" aria-modal="true" aria-labelledby="buffer-drawer-title">
+  <div class="drawer-panel">
+    <div class="drawer-head">
+      <h2 class="drawer-title" id="buffer-drawer-title">Fall-Asleep Buffer</h2>
+      <button type="button" class="inline-pill-btn" data-close-drawer>Close</button>
+    </div>
+    <p style="margin:0 0 14px;font-size:14px;color:var(--body);">
+      Add extra settling time so falling asleep does not cut into your rest window.
+    </p>
+    <div class="chip-grid" style="grid-template-columns:repeat(4,minmax(0,1fr));">
+      <button type="button" class="chip-btn" data-buffer-min="0">0m</button>
+      <button type="button" class="chip-btn" data-buffer-min="5">+5m</button>
+      <button type="button" class="chip-btn" data-buffer-min="10">+10m</button>
+      <button type="button" class="chip-btn" data-buffer-min="15">+15m</button>
+    </div>
+  </div>
+</div>
+
+<!-- Custom Minutes Bottom-Sheet Drawer -->
+<div class="drawer-backdrop" id="custom-drawer" hidden role="dialog" aria-modal="true" aria-labelledby="custom-drawer-title">
+  <div class="drawer-panel">
+    <div class="drawer-head">
+      <h2 class="drawer-title" id="custom-drawer-title">Custom Nap Duration</h2>
+      <button type="button" class="inline-pill-btn" data-close-drawer>Close</button>
+    </div>
+    <div style="display:flex;gap:10px;align-items:center;">
+      <label class="sr-only" for="custom-minutes-input">Minutes</label>
+      <input
+        id="custom-minutes-input"
+        class="number-input"
+        type="number"
+        min="5"
+        max="120"
+        value={init.minutes}
+        style="width:120px;font-family:var(--font-mono);"
+      />
+      <span style="font-size:14px;color:var(--body);">minutes (5–120)</span>
+    </div>
+    <button type="button" class="btn-primary" id="apply-custom-btn" style="margin-top:16px;">
+      Apply Duration
+    </button>
+  </div>
+</div>
+
+<!-- OLED Lights-Out Dim Screen Curtain -->
+<div class="rest-curtain" id="rest-curtain" hidden role="dialog" aria-label="Dimmed rest screen">
+  <p class="rest-curtain-clock" id="curtain-clock">{initialClock}</p>
+  <p class="rest-curtain-sub" id="curtain-sub">Resting</p>
+  <button type="button" class="rest-curtain-exit" id="curtain-exit">
+    Tap anywhere or press Esc to wake display
+  </button>
+</div>
+
+<script>
+  import { mountNapInstrument } from '../scripts/instrument-controller';
+  const el = document.getElementById('nap-instrument');
+  if (el) mountNapInstrument(el);
+</script>

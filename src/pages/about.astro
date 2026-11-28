@@ -1,0 +1,36 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { withBase } from '../lib/url';
+
+const currentPath = '/about';
+---
+
+<BaseLayout
+  title="About PowerNapTimer | powernaptimer.com"
+  description="PowerNapTimer is a free, ad-free, client-side web instrument for science-backed power naps, ambient soundscapes, and guided NSDR."
+  currentPath={currentPath}
+>
+  <section class="hero-band">
+    <div class="container prose-block">
+      <h1 class="hero-h1" style="text-align:left;">About PowerNapTimer</h1>
+      <p class="hero-definition" style="font-size:17px;">
+        PowerNapTimer was built to replace cluttered, ad-heavy countdown sites and jarring phone buzzers with a calm, science-grounded daytime rest instrument.
+      </p>
+    </div>
+  </section>
+
+  <section class="editorial-section">
+    <div class="container prose-block">
+      <h2 class="section-title">Design &amp; Engineering Principles</h2>
+      <p>
+        Every timer preset, fall-asleep buffer, ambient sound generator, and guided NSDR timeline runs directly in your browser using native Web APIs (Web Audio API, Screen Wake Lock, Media Session, and optional Speech Synthesis).
+      </p>
+      <p>
+        Created by <strong>Atharva Mahamuni</strong> (<a href="https://github.com/AtharvaMahamuni" rel="noopener noreferrer">@athmatwt</a>). Source code and issue tracker are open on <a href="https://github.com/AtharvaMahamuni/power-nap-timer" rel="noopener noreferrer">GitHub</a>.
+      </p>
+      <p>
+        <a class="mini-link-btn" href={withBase('/')}>Return to Timer</a>
+      </p>
+    </div>
+  </section>
+</BaseLayout>

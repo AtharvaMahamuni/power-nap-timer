@@ -1,0 +1,33 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { GUIDES } from '../../data/guides';
+import { withBase } from '../../lib/url';
+
+const currentPath = '/guides';
+---
+
+<BaseLayout
+  title="Nap & NSDR Science Guides | PowerNapTimer"
+  description="Evidence-based guides on power naps vs. NSDR, preventing sleep inertia, coffee nap timing, and the 26-minute NASA Ames study."
+  currentPath={currentPath}
+>
+  <section class="hero-band">
+    <div class="container">
+      <div class="hero-header">
+        <h1 class="hero-h1">Rest &amp; Recovery Guides</h1>
+        <p class="hero-definition">
+          Clear, practical sleep-architecture notes behind our nap timers, gentle wake ramps, and guided NSDR protocols.
+        </p>
+      </div>
+      <div class="cards-grid" style="max-width:860px;margin:0 auto;">
+        {GUIDES.map((g) => (
+          <a class="link-card" href={withBase(`/guides/${g.slug}`)}>
+            <span class="link-card-title">{g.h1}</span>
+            <span class="link-card-note" style="margin-bottom:8px;">{g.readTime}</span>
+            <span style="font-size:14px;color:var(--body);display:block;">{g.summary}</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

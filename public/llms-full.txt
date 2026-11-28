@@ -1,0 +1,19 @@
+# PowerNapTimer — Complete Technical & Product Reference
+
+PowerNapTimer (`powernaptimer.com`) is a zero-ad, 100% client-side web application for daytime cognitive recovery. All countdown timing, Web Audio sound synthesis, guided NSDR cues, and local preference storage run directly in the user's browser without accounts or external tracking.
+
+## Science-Backed Nap Protocols
+1. **10-Minute Micro Nap (`/10-minute-power-nap-timer/`)**: Targets Stage 1 light sleep for immediate alertness with negligible sleep inertia.
+2. **15-Minute Quick Reset (`/15-minute-power-nap-timer/`)**: Light rest between Stage 1 and early Stage 2.
+3. **20-Minute Power Nap (`/20-minute-power-nap-timer/`)**: Standard daytime recovery ending before deep slow-wave (N3) sleep.
+4. **20-Minute Coffee Nap (`/coffee-nap-timer/`)**: Combines rapid caffeine intake (with optional 2-minute prep timer) and an immediate 20-minute nap so caffeine peaks as you wake and adenosine clears.
+5. **26-Minute NASA Nap (`/26-minute-nasa-nap-timer/`)**: Based on the 1995 NASA Ames Fatigue Countermeasures study showing a 34% improvement in performance and 54% improvement in alertness after an average 25.8-minute rest opportunity.
+6. **30-Minute Nap Advisory (`/30-minute-nap-timer/`)**: Includes an inline guardrail explaining that 32–70 minute naps risk entering deep Stage N3 slow-wave sleep and waking with sleep inertia.
+7. **90-Minute Full Sleep Cycle (`/90-minute-sleep-cycle-nap-timer/`)**: Completes a full ultradian sleep cycle (Light -> Deep -> REM -> Light) for deep recovery.
+
+## Unique Product Features
+- **Fall-Asleep Buffer (`0m`, `+5m`, `+10m`, `+15m`)**: Adds sleep onset latency before the active rest countdown so users do not lose rest minutes trying to fall asleep.
+- **Procedural Web Audio Engine**: Synthesizes Brown Noise, Pink Noise, Warm Rain, Ocean Surf, Forest Wind, and Harmonic Drone locally with zero network downloads or loop clicks.
+- **30-Second Progressive Gentle Wake Ramp**: Ambient audio fades down gently while Singing Bowl, Dawn Bells, Birdsong, or Soft Pulse rises smoothly from low volume to avoid cortisol spikes.
+- **Guided NSDR (`10m`, `20m`, `30m`)**: Structured breath pacing, physiological sighs, and body-scan rotations with bell cues, optional browser speech guidance, and full accessible transcripts.
+- **Mobile Rest Ergonomics**: Screen Wake Lock support, Media Session lock-screen playback controls, OLED Dim Screen curtain, and honest guidance on mobile browser background throttling.

@@ -1,0 +1,134 @@
+---
+import type { ToolPageData } from '../data/pages';
+import { withBase } from '../lib/url';
+
+export interface Props {
+  page: ToolPageData;
+}
+
+const { page } = Astro.props;
+---
+
+<section class="editorial-section">
+  <div class="container">
+    <div class="telemetry-grid" aria-label="Protocol parameters">
+      <div class="telemetry-card">
+        <div class="telemetry-key">Duration</div>
+        <div class="telemetry-val">{page.telemetry.durationLabel}</div>
+      </div>
+      <div class="telemetry-card">
+        <div class="telemetry-key">Target Stage</div>
+        <div class="telemetry-val">{page.telemetry.sleepStage}</div>
+      </div>
+      <div class="telemetry-card">
+        <div class="telemetry-key">Inertia Risk</div>
+        <div class="telemetry-val">{page.telemetry.inertiaRisk}</div>
+      </div>
+      <div class="telemetry-card">
+        <div class="telemetry-key">Wake Ramp</div>
+        <div class="telemetry-val">{page.telemetry.recommendedWake}</div>
+      </div>
+    </div>
+
+    <div class="prose-block">
+      <h2 class="section-title">{page.scienceHeading}</h2>
+      {page.scienceParagraphs.map((para) => <p>{para}</p>)}
+
+      <h3 style="margin: 28px 0 12px; font-size: 20px; font-weight: 500;">{page.howToTitle}</h3>
+      <ol class="steps-list">
+        {page.howToSteps.map((step) => <li>{step}</li>)}
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="editorial-section">
+  <div class="container">
+    <h2 class="section-title">Compare Nap &amp; NSDR Durations</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Protocol</th>
+            <th>Duration</th>
+            <th>Sleep Stages</th>
+            <th>Grogginess Risk</th>
+            <th>Best For</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><a href={withBase('/10-minute-power-nap-timer')}>Micro Reset</a></td>
+            <td>10 min</td>
+            <td>Stage 1</td>
+            <td>Minimal</td>
+            <td>Fast alertness lift between meetings</td>
+          </tr>
+          <tr>
+            <td><a href={withBase('/20-minute-power-nap-timer')}>Classic Power Nap</a></td>
+            <td>20 min</td>
+            <td>Stage 1–2</td>
+            <td>Very Low</td>
+            <td>Daily afternoon focus &amp; mood</td>
+          </tr>
+          <tr>
+            <td><a href={withBase('/coffee-nap-timer')}>Coffee Nap</a></td>
+            <td>20 min + coffee</td>
+            <td>Stage 1–2 + caffeine</td>
+            <td>Very Low</td>
+            <td>Maximum vigilance spike</td>
+          </tr>
+          <tr>
+            <td><a href={withBase('/26-minute-nasa-nap-timer')}>NASA Nap</a></td>
+            <td>26 min</td>
+            <td>Stage 2 (pre-N3)</td>
+            <td>Low</td>
+            <td>Sustained operational accuracy</td>
+          </tr>
+          <tr>
+            <td><a href={withBase('/nsdr/20-minute-nsdr')}>Guided NSDR</a></td>
+            <td>10–30 min</td>
+            <td>Waking rest</td>
+            <td>None</td>
+            <td>When too wired to fall asleep</td>
+          </tr>
+          <tr>
+            <td><a href={withBase('/90-minute-sleep-cycle-nap-timer')}>Full Cycle</a></td>
+            <td>90 min</td>
+            <td>N1 -&gt; N3 -&gt; REM</td>
+            <td>Low (at cycle end)</td>
+            <td>Deep sleep debt &amp; creativity</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="editorial-section">
+  <div class="container">
+    <h2 class="section-title">Explore Related Timers</h2>
+    <div class="cards-grid">
+      {page.relatedLinks.map((item) => (
+        <a class="link-card" href={withBase(item.href)}>
+          <span class="link-card-title">{item.label}</span>
+          <span class="link-card-note">{item.note}</span>
+        </a>
+      ))}
+    </div>
+  </div>
+</section>
+
+<section class="editorial-section">
+  <div class="container">
+    <h2 class="section-title">Frequently Asked Questions</h2>
+    <div class="faq-list">
+      {page.faqs.map((faq) => (
+        <article class="faq-item">
+          <h3 class="faq-q">{faq.question}</h3>
+          <p class="faq-a">{faq.answer}</p>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

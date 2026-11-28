@@ -1,0 +1,26 @@
+{
+  "name": "PowerNapTimer",
+  "domain": "powernaptimer.com",
+  "repository": "https://github.com/AtharvaMahamuni/power-nap-timer",
+  "author": {
+    "name": "Atharva Mahamuni",
+    "handle": "@athmatwt",
+    "url": "https://github.com/AtharvaMahamuni"
+  },
+  "category": "Health & Productivity Web Application",
+  "description": "Free, client-side power nap timer with procedural Web Audio ambient soundscapes, gentle wake ramps, fall-asleep latency buffers, sleep-inertia guardrails, and guided Non-Sleep Deep Rest (NSDR).",
+  "capabilities": [
+    "Science-backed power nap presets (10m, 15m, 20m, 26m NASA, 90m Cycle, Coffee Nap, Custom)",
+    "Fall-asleep latency buffer (+0m, +5m, +10m, +15m)",
+    "Sleep inertia danger-zone guardrail (32–70 minutes)",
+    "Procedural Web Audio ambient mixer (Brown noise, Pink noise, Rain, Ocean, Wind, Drone)",
+    "30-second progressive gentle wake ramp (Singing Bowl, Dawn Bells, Birdsong, Soft Pulse)",
+    "Guided Non-Sleep Deep Rest (NSDR) sessions (10m, 20m, 30m) with stage chimes and transcripts",
+    "Interactive Nap Calculator and Screen Wake Lock + OLED Dim Curtain"
+  ],
+  "privacy": {
+    "clientSideOnly": true,
+    "accountsRequired": false,
+    "analyticsTrackers": false
+  }
+}

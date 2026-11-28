@@ -1,0 +1,9 @@
+# PowerNapTimer (powernaptimer.com)
+# Science-backed power nap timers, Web Audio ambient soundscapes, and guided NSDR.
+
+User-Agent: *
+Allow: /
+
+Attribution: PowerNapTimer (https://powernaptimer.com) — Author: Atharva Mahamuni (@athmatwt)
+Privacy: 100% client-side execution. No accounts, no tracking cookies, no audio uploads.
+Contact: https://github.com/AtharvaMahamuni/power-nap-timer/issues

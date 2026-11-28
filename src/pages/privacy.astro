@@ -1,0 +1,36 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { withBase } from '../lib/url';
+
+const currentPath = '/privacy';
+---
+
+<BaseLayout
+  title="Privacy — 100% Client-Side Execution | PowerNapTimer"
+  description="PowerNapTimer processes all timers, Web Audio synthesis, and user preferences strictly in your browser with zero accounts or trackers."
+  currentPath={currentPath}
+>
+  <section class="hero-band">
+    <div class="container prose-block">
+      <h1 class="hero-h1" style="text-align:left;">Privacy &amp; Local Storage</h1>
+      <p class="hero-definition" style="font-size:17px;">
+        PowerNapTimer does not collect personal data, require an account, set tracking cookies, or run third-party advertising scripts.
+      </p>
+    </div>
+  </section>
+
+  <section class="editorial-section">
+    <div class="container prose-block">
+      <h2 class="section-title">What stays on your device</h2>
+      <p>
+        All countdown timing, procedural ambient noise synthesis, wake tone generation, and NSDR cue scheduling execute locally inside your browser tab.
+      </p>
+      <p>
+        Your chosen sound levels, preferred wake chime, and voice toggle are saved strictly in <code>localStorage</code> under the key <code>powernaptimer_prefs_v1</code> so repeat visits open ready to go. Clearing site data in your browser removes those preferences immediately.
+      </p>
+      <p>
+        <a class="mini-link-btn" href={withBase('/')}>Back to PowerNapTimer</a>
+      </p>
+    </div>
+  </section>
+</BaseLayout>

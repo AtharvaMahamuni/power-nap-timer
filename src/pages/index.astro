@@ -1,0 +1,8 @@
+---
+import ToolPageView from '../components/ToolPageView.astro';
+import { getToolPage } from '../data/pages';
+
+const page = getToolPage('');
+---
+
+<ToolPageView page={page} />

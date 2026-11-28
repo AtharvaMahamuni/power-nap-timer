@@ -1,0 +1,19 @@
+---
+import ToolPageView from '../components/ToolPageView.astro';
+import { TOOL_PAGES, type ToolPageData } from '../data/pages';
+
+export function getStaticPaths() {
+  return TOOL_PAGES.filter((p) => p.slug !== '').map((page) => ({
+    params: { slug: page.slug },
+    props: { page },
+  }));
+}
+
+export interface Props {
+  page: ToolPageData;
+}
+
+const { page } = Astro.props;
+---
+
+<ToolPageView page={page} />

@@ -1,0 +1,89 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { GUIDES, type GuidePageData } from '../../data/guides';
+import { canonicalUrl, withBase } from '../../lib/url';
+
+export function getStaticPaths() {
+  return GUIDES.map((guide) => ({
+    params: { slug: guide.slug },
+    props: { guide },
+  }));
+}
+
+export interface Props {
+  guide: GuidePageData;
+}
+
+const { guide } = Astro.props;
+const currentPath = `/guides/${guide.slug}`;
+
+const articleSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: guide.h1,
+  description: guide.metaDescription,
+  url: canonicalUrl(currentPath, Astro.site),
+  author: {
+    '@type': 'Person',
+    name: 'Atharva Mahamuni',
+    alternateName: '@athmatwt',
+  },
+};
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: guide.faqs.map((f) => ({
+    '@type': 'Question',
+    name: f.question,
+    acceptedAnswer: { '@type': 'Answer', text: f.answer },
+  })),
+};
+---
+
+<BaseLayout
+  title={guide.title}
+  description={guide.metaDescription}
+  currentPath={currentPath}
+  jsonLd={[articleSchema, faqSchema]}
+>
+  <section class="hero-band">
+    <div class="container prose-block">
+      <p style="font-family:var(--font-mono);font-size:12px;color:var(--muted);margin:0 0 8px;">
+        <a href={withBase('/guides')}>Guides</a> · {guide.readTime}
+      </p>
+      <h1 class="hero-h1" style="text-align:left;">{guide.h1}</h1>
+      <p class="hero-definition" style="font-size:17px;">{guide.summary}</p>
+      <div style="margin-top:20px;">
+        <a class="btn-primary" style="display:inline-flex;width:auto;align-items:center;" href={withBase(guide.ctaHref)}>
+          {guide.ctaLabel}
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="editorial-section">
+    <div class="container prose-block">
+      {guide.sections.map((sec) => (
+        <div style="margin-bottom:28px;">
+          <h2 class="section-title" style="font-size:24px;">{sec.heading}</h2>
+          {sec.paragraphs.map((p) => <p>{p}</p>)}
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="editorial-section">
+    <div class="container">
+      <h2 class="section-title">Questions &amp; Answers</h2>
+      <div class="faq-list">
+        {guide.faqs.map((faq) => (
+          <article class="faq-item">
+            <h3 class="faq-q">{faq.question}</h3>
+            <p class="faq-a">{faq.answer}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

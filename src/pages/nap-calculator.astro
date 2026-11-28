@@ -1,0 +1,47 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import NapCalculator from '../components/NapCalculator.astro';
+import { canonicalUrl } from '../lib/url';
+
+const currentPath = '/nap-calculator';
+const title = 'Power Nap Calculator — Find Your Best Nap Wake-Up Time | PowerNapTimer';
+const description =
+  'Calculate exact power nap wake-up times for 10m, 20m, 26m NASA, and 90m sleep cycle naps based on how long it takes you to fall asleep.';
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebApplication',
+  name: 'Power Nap Calculator',
+  url: canonicalUrl(currentPath, Astro.site),
+  applicationCategory: 'HealthApplication',
+  operatingSystem: 'Any',
+  isAccessibleForFree: true,
+  description,
+};
+---
+
+<BaseLayout title={title} description={description} currentPath={currentPath} jsonLd={[schema]}>
+  <section class="hero-band">
+    <div class="container">
+      <div class="hero-header">
+        <h1 class="hero-h1">Power Nap Calculator</h1>
+        <p class="hero-definition">
+          Adjust your fall-asleep latency to calculate exact wake-up times for light-sleep power naps and 90-minute cycles.
+        </p>
+      </div>
+      <NapCalculator />
+    </div>
+  </section>
+
+  <section class="editorial-section">
+    <div class="container prose-block">
+      <h2 class="section-title">How the Nap Calculator avoids grogginess</h2>
+      <p>
+        Standard nap calculators assume you fall asleep the instant you lie down. In reality, most people take 5 to 12 minutes to drift off—either cutting their nap too short or overshooting into deep slow-wave sleep.
+      </p>
+      <p>
+        Set your typical sleep latency above and click <strong>Start</strong> next to any window to launch the matching timer pre-loaded with your fall-asleep buffer.
+      </p>
+    </div>
+  </section>
+</BaseLayout>

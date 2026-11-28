@@ -1,0 +1,7 @@
+Brand: PowerNapTimer
+Domain: powernaptimer.com
+Tagline: Science-backed power nap timers, ambient soundscapes, and guided NSDR in your browser.
+Author: Atharva Mahamuni (@athmatwt)
+Repository: https://github.com/AtharvaMahamuni/power-nap-timer
+Visual Language: Warm cream canvas (#f7f7f4), warm near-black ink (#26251e), Cursor Orange primary CTA (#f54e00), 1px hairlines, JetBrains Mono tabular timers.
+Core Principle: Calm, honest, zero-ad, 100% client-side rest instrument.

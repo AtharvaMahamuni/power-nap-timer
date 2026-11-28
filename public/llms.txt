@@ -1,0 +1,28 @@
+# PowerNapTimer
+
+> Free, privacy-first power nap timer, procedural Web Audio ambient sound mixer, and guided Non-Sleep Deep Rest (NSDR) web application.
+
+## Core Tools & Pages
+- `/` — Main Power Nap Timer (10m, 15m, 20m, 26m NASA, 90m Cycle, Coffee Nap, Custom, Guided NSDR)
+- `/10-minute-power-nap-timer/` — 10-minute micro power nap timer
+- `/15-minute-power-nap-timer/` — 15-minute quick reset nap timer
+- `/20-minute-power-nap-timer/` — 20-minute classic power nap timer
+- `/26-minute-nasa-nap-timer/` — 26-minute NASA Ames protocol nap timer
+- `/30-minute-nap-timer/` — 30-minute nap timer with sleep inertia advisory
+- `/90-minute-sleep-cycle-nap-timer/` — 90-minute full sleep cycle nap timer
+- `/coffee-nap-timer/` — 20-minute coffee nap timer with 2-minute caffeine prep cue
+- `/nsdr/` — Guided Non-Sleep Deep Rest (NSDR) timer hub
+- `/nsdr/10-minute-nsdr/` — 10-minute rapid NSDR reset
+- `/nsdr/20-minute-nsdr/` — 20-minute classic power NSDR
+- `/nsdr/30-minute-nsdr/` — 30-minute deep recovery NSDR
+- `/ambient/rain-nap-timer/` — Power nap timer with procedural rain
+- `/ambient/brown-noise-nap-timer/` — Power nap timer with brown noise
+- `/ambient/pink-noise-nap-timer/` — Power nap timer with pink noise
+- `/ambient/ocean-waves-nap-timer/` — Power nap timer with ocean waves
+- `/nap-calculator/` — Interactive wake-time and nap window calculator
+- `/guides/power-nap-vs-nsdr/` — When to take a power nap vs. NSDR
+- `/guides/how-to-avoid-sleep-inertia/` — Avoiding post-nap grogginess
+- `/guides/coffee-nap-science/` — How caffeine and adenosine clearance sync in 20 minutes
+- `/guides/nasa-nap-study/` — Summary of the 1995 NASA Ames fatigue study
+- `/faq/` — Frequently asked questions
+- `/about/` & `/privacy/` — Author (Atharva Mahamuni @athmatwt) and client-side privacy architecture

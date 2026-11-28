@@ -1,0 +1,46 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { CONSOLIDATED_FAQS } from '../data/guides';
+import { withBase } from '../lib/url';
+
+const currentPath = '/faq';
+const title = 'Power Nap & NSDR FAQ | PowerNapTimer';
+const description =
+  'Answers to common questions about power nap length, sleep inertia, procedural brown noise, guided NSDR, and mobile wake lock behavior.';
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: CONSOLIDATED_FAQS.map((f) => ({
+    '@type': 'Question',
+    name: f.question,
+    acceptedAnswer: { '@type': 'Answer', text: f.answer },
+  })),
+};
+---
+
+<BaseLayout title={title} description={description} currentPath={currentPath} jsonLd={[faqSchema]}>
+  <section class="hero-band">
+    <div class="container">
+      <div class="hero-header">
+        <h1 class="hero-h1">Frequently Asked Questions</h1>
+        <p class="hero-definition">
+          Straight answers on nap duration science, procedural audio, NSDR, and browser reliability.
+        </p>
+      </div>
+      <div class="faq-list" style="margin:0 auto;">
+        {CONSOLIDATED_FAQS.map((faq) => (
+          <article class="faq-item">
+            <h2 class="faq-q">{faq.question}</h2>
+            <p class="faq-a">{faq.answer}</p>
+          </article>
+        ))}
+      </div>
+      <div style="text-align:center;margin-top:28px;">
+        <a class="btn-primary" style="display:inline-flex;width:auto;align-items:center;" href={withBase('/')}>
+          Open Power Nap Timer
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

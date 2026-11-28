@@ -1,0 +1,177 @@
+---
+import '@fontsource/inter/400.css';
+import '@fontsource/inter/500.css';
+import '@fontsource/jetbrains-mono/400.css';
+import '@fontsource/jetbrains-mono/500.css';
+import '../styles/tokens.css';
+import '../styles/global.css';
+import { withBase, canonicalUrl } from '../lib/url';
+
+export interface Props {
+  title: string;
+  description: string;
+  currentPath: string;
+  noindex?: boolean;
+  jsonLd?: Record<string, unknown>[];
+}
+
+const { title, description, currentPath, noindex = false, jsonLd = [] } = Astro.props;
+const canonical = canonicalUrl(currentPath, Astro.site);
+
+const navItems = [
+  { label: 'Timers', href: '/' },
+  { label: 'NSDR', href: '/nsdr' },
+  { label: 'Ambient', href: '/ambient/rain-nap-timer' },
+  { label: 'Calculator', href: '/nap-calculator' },
+  { label: 'Guides', href: '/guides' },
+];
+
+const websiteSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: 'PowerNapTimer',
+  url: canonicalUrl('/', Astro.site),
+  description:
+    'Science-backed power nap timers, procedural Web Audio ambient soundscapes, and guided Non-Sleep Deep Rest (NSDR).',
+  author: {
+    '@type': 'Person',
+    name: 'Atharva Mahamuni',
+    alternateName: '@athmatwt',
+    url: 'https://github.com/AtharvaMahamuni',
+  },
+};
+
+const allSchemas = [websiteSchema, ...jsonLd];
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
+    <meta name="theme-color" content="#f54e00" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="PowerNapTimer" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <link rel="icon" type="image/svg+xml" href={withBase('/favicon.svg')} />
+    <link rel="manifest" href={withBase('/site.webmanifest')} />
+    {allSchemas.map((schema) => (
+      <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+    ))}
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href={withBase('/')}>
+          <span class="brand-dot" aria-hidden="true"></span>
+          <span>powernaptimer</span>
+        </a>
+        <button
+          type="button"
+          class="nav-toggle"
+          id="nav-toggle"
+          aria-expanded="false"
+          aria-controls="primary-nav"
+        >
+          Menu
+        </button>
+        <nav id="primary-nav" class="nav-links" aria-label="Primary navigation">
+          {navItems.map((item) => {
+            const target = withBase(item.href);
+            const active =
+              currentPath === item.href ||
+              (item.href !== '/' && currentPath.startsWith(item.href));
+            return (
+              <a
+                class="nav-link"
+                href={target}
+                aria-current={active ? 'page' : undefined}
+              >
+                {item.label}
+              </a>
+            );
+          })}
+        </nav>
+      </div>
+    </header>
+
+    <main id="main-content">
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-grid">
+        <div>
+          <p class="footer-heading">PowerNapTimer</p>
+          <p style="margin: 0 0 10px;">
+            Calm, client-side power nap timers, procedural ambient soundscapes, and guided NSDR.
+            Zero accounts, zero ads, zero trackers.
+          </p>
+          <p style="margin: 0; color: var(--muted);">
+            Built by Atharva Mahamuni (<a href="https://github.com/AtharvaMahamuni" rel="noopener noreferrer">@athmatwt</a>)
+          </p>
+        </div>
+        <div>
+          <p class="footer-heading">Nap Timers</p>
+          <ul class="footer-links">
+            <li><a href={withBase('/10-minute-power-nap-timer')}>10-Min Micro Reset</a></li>
+            <li><a href={withBase('/15-minute-power-nap-timer')}>15-Min Quick Reset</a></li>
+            <li><a href={withBase('/20-minute-power-nap-timer')}>20-Min Power Nap</a></li>
+            <li><a href={withBase('/26-minute-nasa-nap-timer')}>26-Min NASA Nap</a></li>
+            <li><a href={withBase('/coffee-nap-timer')}>20-Min Coffee Nap</a></li>
+            <li><a href={withBase('/90-minute-sleep-cycle-nap-timer')}>90-Min Sleep Cycle</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="footer-heading">NSDR &amp; Ambient</p>
+          <ul class="footer-links">
+            <li><a href={withBase('/nsdr')}>Guided NSDR Hub</a></li>
+            <li><a href={withBase('/nsdr/10-minute-nsdr')}>10-Min NSDR</a></li>
+            <li><a href={withBase('/nsdr/20-minute-nsdr')}>20-Min NSDR</a></li>
+            <li><a href={withBase('/nsdr/30-minute-nsdr')}>30-Min NSDR</a></li>
+            <li><a href={withBase('/ambient/rain-nap-timer')}>Rain Nap Timer</a></li>
+            <li><a href={withBase('/ambient/brown-noise-nap-timer')}>Brown Noise Timer</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="footer-heading">Science &amp; Trust</p>
+          <ul class="footer-links">
+            <li><a href={withBase('/nap-calculator')}>Nap Calculator</a></li>
+            <li><a href={withBase('/guides/power-nap-vs-nsdr')}>Power Nap vs. NSDR</a></li>
+            <li><a href={withBase('/guides/how-to-avoid-sleep-inertia')}>Avoid Sleep Inertia</a></li>
+            <li><a href={withBase('/faq')}>FAQ</a></li>
+            <li><a href={withBase('/about')}>About</a></li>
+            <li><a href={withBase('/privacy')}>Privacy</a></li>
+          </ul>
+        </div>
+      </div>
+    </footer>
+
+    <script is:inline define:vars={{ swUrl: withBase('/sw.js') }}>
+      const navBtn = document.getElementById('nav-toggle');
+      const navList = document.getElementById('primary-nav');
+      if (navBtn && navList) {
+        navBtn.addEventListener('click', () => {
+          const expanded = navBtn.getAttribute('aria-expanded') === 'true';
+          navBtn.setAttribute('aria-expanded', String(!expanded));
+          navList.classList.toggle('open', !expanded);
+        });
+      }
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register(swUrl).catch(() => {});
+        });
+      }
+    </script>
+  </body>
+</html>

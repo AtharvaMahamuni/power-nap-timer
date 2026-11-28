@@ -1,0 +1,14 @@
+Q: What is the best power nap duration to avoid waking up groggy?
+A: 10 to 26 minutes is ideal for most people because it keeps you in Stage 1 and Stage 2 light sleep, avoiding Stage N3 slow-wave sleep that causes sleep inertia. If you need deeper recovery, aim for a full 90-minute sleep cycle.
+
+Q: What is a 26-minute NASA nap?
+A: Based on a 1995 NASA Ames Research Center study of fatigued pilots, a planned rest period averaging 25.8 minutes improved operational performance by 34% and alertness by 54% without heavy post-nap grogginess.
+
+Q: How does a coffee nap work?
+A: Drink a cup of coffee quickly and immediately lie down for a 20-minute nap. Sleep naturally lowers brain adenosine while caffeine takes roughly 20 minutes to absorb and block adenosine receptors as you wake up.
+
+Q: What is Guided NSDR (Non-Sleep Deep Rest)?
+A: NSDR is a structured, non-sleep relaxation protocol using slowed breathing (such as physiological sighs) and progressive body-scan attention rotation. It helps downshift the nervous system even when you are too alert to fall asleep.
+
+Q: Does PowerNapTimer work if my phone screen locks?
+A: PowerNapTimer activates the Screen Wake Lock API and registers Media Session controls while running, and includes a low-glare Dim Screen curtain. However, mobile operating systems can still suspend background browser tabs; for flight-critical deadlines, keep the tab open in Dim Screen mode or set a native phone alarm backup.
