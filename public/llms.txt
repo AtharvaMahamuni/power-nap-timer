@@ -2,7 +2,7 @@
 
 > Free, privacy-first power nap timer, procedural Web Audio ambient sound mixer, and guided Non-Sleep Deep Rest (NSDR) web application.
 
-## Core Tools & Pages
+## Interactive Timers & Calculators
 - `/` — Main Power Nap Timer (10m, 15m, 20m, 26m NASA, 90m Cycle, Coffee Nap, Custom, Guided NSDR)
 - `/10-minute-power-nap-timer/` — 10-minute micro power nap timer
 - `/15-minute-power-nap-timer/` — 15-minute quick reset nap timer
@@ -20,9 +20,17 @@
 - `/ambient/pink-noise-nap-timer/` — Power nap timer with pink noise
 - `/ambient/ocean-waves-nap-timer/` — Power nap timer with ocean waves
 - `/nap-calculator/` — Interactive wake-time and nap window calculator
+
+## Science Guides & Q&A
+- `/guides/what-is-nsdr-non-sleep-deep-rest/` — Complete beginner guide to Non-Sleep Deep Rest
 - `/guides/power-nap-vs-nsdr/` — When to take a power nap vs. NSDR
+- `/guides/10-vs-20-vs-30-vs-90-minute-nap/` — Sleep stage breakdown across nap lengths
+- `/guides/brown-vs-pink-vs-white-noise-for-naps/` — Color noise comparison for sound masking
+- `/guides/best-time-to-take-a-power-nap/` — Circadian timing & afternoon cutoff guide
 - `/guides/how-to-avoid-sleep-inertia/` — Avoiding post-nap grogginess
-- `/guides/coffee-nap-science/` — How caffeine and adenosine clearance sync in 20 minutes
-- `/guides/nasa-nap-study/` — Summary of the 1995 NASA Ames fatigue study
-- `/faq/` — Frequently asked questions
+- `/guides/why-naps-make-you-groggy-or-headache/` — Troubleshooting nap fog and headaches
+- `/guides/how-to-fall-asleep-fast-for-a-power-nap/` — Rapid sleep onset cues & NSDR pivot
+- `/guides/coffee-nap-science/` — Reyner & Horne (1997) adenosine + caffeine alignment
+- `/guides/nasa-nap-study/` — Rosekind et al. (1995) NASA Ames study breakdown
+- `/faq/` — 17 grouped questions & answers across timers, NSDR, audio, and mobile reliability
 - `/about/` & `/privacy/` — Author (Atharva Mahamuni @athmatwt) and client-side privacy architecture

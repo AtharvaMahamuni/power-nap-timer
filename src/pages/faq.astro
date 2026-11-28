@@ -1,12 +1,12 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { CONSOLIDATED_FAQS } from '../data/guides';
+import { CONSOLIDATED_FAQS, FAQ_CATEGORIES } from '../data/guides';
 import { withBase } from '../lib/url';
 
 const currentPath = '/faq';
 const title = 'Power Nap & NSDR FAQ | PowerNapTimer';
 const description =
-  'Answers to common questions about power nap length, sleep inertia, procedural brown noise, guided NSDR, and mobile wake lock behavior.';
+  'Complete answers on power nap duration, avoiding sleep inertia, guided NSDR, procedural brown and pink noise, mobile wake lock, and offline privacy.';
 
 const faqSchema = {
   '@context': 'https://schema.org',
@@ -25,20 +25,34 @@ const faqSchema = {
       <div class="hero-header">
         <h1 class="hero-h1">Frequently Asked Questions</h1>
         <p class="hero-definition">
-          Straight answers on nap duration science, procedural audio, NSDR, and browser reliability.
+          Straight answers across nap timing, sleep inertia, guided NSDR, ambient audio, and mobile reliability.
         </p>
       </div>
-      <div class="faq-list" style="margin:0 auto;">
-        {CONSOLIDATED_FAQS.map((faq) => (
-          <article class="faq-item">
-            <h2 class="faq-q">{faq.question}</h2>
-            <p class="faq-a">{faq.answer}</p>
-          </article>
+
+      <div style="display:grid;gap:36px;max-width:780px;margin:0 auto;">
+        {FAQ_CATEGORIES.map((group) => (
+          <div>
+            <h2 class="section-title" style="font-size:22px;margin-bottom:14px;">
+              {group.category}
+            </h2>
+            <div class="faq-list">
+              {group.items.map((faq) => (
+                <article class="faq-item">
+                  <h3 class="faq-q">{faq.question}</h3>
+                  <p class="faq-a">{faq.answer}</p>
+                </article>
+              ))}
+            </div>
+          </div>
         ))}
       </div>
-      <div style="text-align:center;margin-top:28px;">
+
+      <div style="text-align:center;margin-top:32px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
         <a class="btn-primary" style="display:inline-flex;width:auto;align-items:center;" href={withBase('/')}>
           Open Power Nap Timer
+        </a>
+        <a class="btn-secondary" style="display:inline-flex;align-items:center;" href={withBase('/guides')}>
+          Browse Science Guides
         </a>
       </div>
     </div>

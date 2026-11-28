@@ -1,14 +1,20 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { GUIDES } from '../../data/guides';
+import { GUIDES, type GuidePageData } from '../../data/guides';
 import { withBase } from '../../lib/url';
 
 const currentPath = '/guides';
+const groups: { title: string; label: GuidePageData['funnelLabel'] }[] = [
+  { title: 'Start Here (Fundamentals)', label: 'Fundamentals' },
+  { title: 'Choose Your Protocol (Comparisons)', label: 'Comparison' },
+  { title: 'Fix Common Nap Problems', label: 'Troubleshooting' },
+  { title: 'Primary Sleep Studies', label: 'Science' },
+];
 ---
 
 <BaseLayout
   title="Nap & NSDR Science Guides | PowerNapTimer"
-  description="Evidence-based guides on power naps vs. NSDR, preventing sleep inertia, coffee nap timing, and the 26-minute NASA Ames study."
+  description="Evidence-based guides covering every stage of daytime recovery: what NSDR is, 10 vs. 20 vs. 30 vs. 90 minute naps, brown vs. pink noise, sleep inertia, and NASA/coffee nap studies."
   currentPath={currentPath}
 >
   <section class="hero-band">
@@ -16,17 +22,34 @@ const currentPath = '/guides';
       <div class="hero-header">
         <h1 class="hero-h1">Rest &amp; Recovery Guides</h1>
         <p class="hero-definition">
-          Clear, practical sleep-architecture notes behind our nap timers, gentle wake ramps, and guided NSDR protocols.
+          Clear, research-backed guides answering every question across power napping, sleep inertia, ambient masking, and Non-Sleep Deep Rest.
         </p>
       </div>
-      <div class="cards-grid" style="max-width:860px;margin:0 auto;">
-        {GUIDES.map((g) => (
-          <a class="link-card" href={withBase(`/guides/${g.slug}`)}>
-            <span class="link-card-title">{g.h1}</span>
-            <span class="link-card-note" style="margin-bottom:8px;">{g.readTime}</span>
-            <span style="font-size:14px;color:var(--body);display:block;">{g.summary}</span>
-          </a>
-        ))}
+
+      <div style="display:grid;gap:36px;max-width:880px;margin:0 auto;">
+        {groups.map((grp) => {
+          const items = GUIDES.filter((g) => g.funnelLabel === grp.label);
+          return (
+            <div>
+              <h2 class="section-title" style="font-size:22px;margin-bottom:14px;">
+                {grp.title}
+              </h2>
+              <div class="cards-grid">
+                {items.map((g) => (
+                  <a class="link-card" href={withBase(`/guides/${g.slug}`)}>
+                    <span class="link-card-title">{g.h1}</span>
+                    <span class="link-card-note" style="margin-bottom:8px;">
+                      {g.funnelLabel} · {g.readTime}
+                    </span>
+                    <span style="font-size:14px;color:var(--body);display:block;">
+                      {g.summary}
+                    </span>
+                  </a>
+                ))}
+              </div>
+            </div>
+          );
+        })}
       </div>
     </div>
   </section>

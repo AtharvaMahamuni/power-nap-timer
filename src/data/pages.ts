@@ -127,6 +127,7 @@ export const TOOL_PAGES: ToolPageData[] = [
     scienceParagraphs: [
       'Sleep laboratory comparisons of 5, 10, 20, and 30-minute afternoon naps consistently show that a 10-minute nap produces immediate improvements in subjective alertness, vigor, and reaction time right upon waking.',
       'Because 10 minutes stays cleanly inside Stage 1 light sleep, there is no sleep inertia hangover—making it the safest option between meetings or before focused analytical work.',
+      'Even if you only drift lightly for the final few minutes, turning off visual input and pairing Brown Noise with slow exhalations lowers afternoon mental strain rapidly.',
     ],
     howToTitle: 'How to run a 10-minute micro reset',
     howToSteps: [
@@ -138,18 +139,24 @@ export const TOOL_PAGES: ToolPageData[] = [
       {
         question: 'Is a 10-minute nap actually enough to feel refreshed?',
         answer:
-          'Yes. Studies show 10 minutes of Stage 1 sleep clears early afternoon drowsiness and boosts alertness for up to 2 hours without grogginess.',
+          'Yes. Controlled nap studies show 10 minutes of Stage 1 sleep clears early afternoon drowsiness and boosts alertness for up to 2 hours without grogginess.',
       },
       {
         question: 'Should I add a fall-asleep buffer to a 10-minute nap?',
         answer:
           'If it usually takes you 5 minutes to drift off, adding a +5m buffer preserves the full 10-minute rest window.',
       },
+      {
+        question: 'What if I cannot fall asleep in 10 minutes?',
+        answer:
+          'Switch to our 10-Minute Guided NSDR tab above—structured physiological sighs and a rapid body scan restore focus without requiring sleep onset.',
+      },
     ],
     relatedLinks: [
       { label: '15-Min Power Nap Timer', href: '/15-minute-power-nap-timer', note: 'Slightly deeper Stage 1–2 rest' },
-      { label: '20-Min Power Nap Timer', href: '/20-minute-power-nap-timer', note: 'Standard afternoon reset' },
+      { label: '10 vs. 20 vs. 30 vs. 90 Min Naps', href: '/guides/10-vs-20-vs-30-vs-90-minute-nap', note: 'Compare sleep stages' },
       { label: '10-Min Guided NSDR', href: '/nsdr/10-minute-nsdr', note: 'If you cannot fall asleep' },
+      { label: 'How to Fall Asleep Fast', href: '/guides/how-to-fall-asleep-fast-for-a-power-nap', note: 'Quick onset technique' },
     ],
   },
   {
@@ -178,6 +185,7 @@ export const TOOL_PAGES: ToolPageData[] = [
     scienceParagraphs: [
       'When 20–26 minutes feels tight inside a 30-minute break, a 15-minute nap gives your nervous system time to settle while allowing 5–10 minutes afterwards to wash up and return to work.',
       'Paired with Warm Rain or Pink Noise, sudden background sounds are masked so your brain does not startle back to baseline halfway through.',
+      'Because 15 minutes ends comfortably ahead of Stage N3 slow-wave sleep, you avoid post-nap sluggishness while still feeling calmer than after a 5-minute pause.',
     ],
     howToTitle: 'Quick 15-minute reset routine',
     howToSteps: [
@@ -196,10 +204,16 @@ export const TOOL_PAGES: ToolPageData[] = [
         answer:
           'Quiet eyes-closed rest still lowers heart rate and visual fatigue. For active downshifting when wide awake, try our 10-minute or 20-minute Guided NSDR mode.',
       },
+      {
+        question: 'When is the best time of day for a 15-minute reset?',
+        answer:
+          'Between 1:00 PM and 3:00 PM works best for most daytime schedules, aligning with the early-afternoon circadian dip without disturbing nighttime sleep.',
+      },
     ],
     relatedLinks: [
       { label: '10-Min Micro Nap Timer', href: '/10-minute-power-nap-timer', note: 'Fastest zero-inertia boost' },
       { label: '20-Min Power Nap Timer', href: '/20-minute-power-nap-timer', note: 'Full Stage 2 power nap' },
+      { label: 'Best Time to Take a Nap', href: '/guides/best-time-to-take-a-power-nap', note: 'Circadian timing guide' },
       { label: 'Nap Calculator', href: '/nap-calculator', note: 'Compute ideal wake times' },
     ],
   },
@@ -247,10 +261,16 @@ export const TOOL_PAGES: ToolPageData[] = [
         answer:
           'Yes—switch to the Coffee Nap tab or visit the Coffee Nap Timer to pair a quick cup of coffee with your 20-minute countdown.',
       },
+      {
+        question: 'Why do I sometimes feel groggy even after 20 minutes?',
+        answer:
+          'Usually mild dehydration, sleeping slumped forward, or falling directly into deep sleep due to severe sleep debt. Hydrate beforehand or try 20-minute Guided NSDR.',
+      },
     ],
     relatedLinks: [
       { label: '26-Min NASA Nap Timer', href: '/26-minute-nasa-nap-timer', note: 'Pilot performance protocol' },
       { label: 'Coffee Nap Timer', href: '/coffee-nap-timer', note: '20m nap + caffeine timing' },
+      { label: '10 vs. 20 vs. 30 vs. 90 Min Naps', href: '/guides/10-vs-20-vs-30-vs-90-minute-nap', note: 'Sleep stage breakdown' },
       { label: '20-Min Guided NSDR', href: '/nsdr/20-minute-nsdr', note: 'Same duration, guided rest' },
     ],
   },
@@ -297,6 +317,11 @@ export const TOOL_PAGES: ToolPageData[] = [
         question: 'Does the 26-minute timer include time to fall asleep?',
         answer:
           'In the original study, pilots had a 40-minute window to achieve ~26 minutes of sleep. Use our +5m or +10m Fall-Asleep Buffer if you want to mimic that full rest opportunity.',
+      },
+      {
+        question: 'Who is the 26-minute NASA nap best suited for?',
+        answer:
+          'Knowledge workers, students, drivers, and shift staff who want maximum cognitive recharge without entering deep sleep inertia.',
       },
     ],
     relatedLinks: [
@@ -349,9 +374,15 @@ export const TOOL_PAGES: ToolPageData[] = [
         answer:
           'Either include a 5–10 minute fall-asleep buffer inside your 30-minute total window, or shorten actual sleep time to 20–26 minutes.',
       },
+      {
+        question: 'Is there a zero-grogginess 30-minute alternative?',
+        answer:
+          'Yes—our 30-Minute Guided NSDR keeps you in conscious body-scan relaxation for the full half hour with zero sleep inertia.',
+      },
     ],
     relatedLinks: [
       { label: '26-Min NASA Nap Timer', href: '/26-minute-nasa-nap-timer', note: 'Avoids N3 slow-wave sleep' },
+      { label: 'Why Naps Make You Groggy', href: '/guides/why-naps-make-you-groggy-or-headache', note: 'Fix post-nap fog' },
       { label: '30-Min Guided NSDR', href: '/nsdr/30-minute-nsdr', note: 'Zero-inertia 30m rest' },
       { label: '90-Min Sleep Cycle Timer', href: '/90-minute-sleep-cycle-nap-timer', note: 'Full deep + REM recovery' },
     ],
@@ -400,9 +431,15 @@ export const TOOL_PAGES: ToolPageData[] = [
         answer:
           'Sleep-deprived students, shift workers, new parents, or athletes recovering from heavy physical or cognitive load.',
       },
+      {
+        question: 'When is too late for a 90-minute sleep cycle nap?',
+        answer:
+          'Finish 90-minute naps at least 6–7 hours before your usual bedtime so deep Stage N3 sleep does not reduce nighttime sleep drive.',
+      },
     ],
     relatedLinks: [
       { label: 'Nap Calculator', href: '/nap-calculator', note: 'Calculate exact cycle wake times' },
+      { label: 'Best Time to Take a Nap', href: '/guides/best-time-to-take-a-power-nap', note: 'Protect nighttime sleep' },
       { label: '26-Min NASA Nap Timer', href: '/26-minute-nasa-nap-timer', note: 'Short daytime alternative' },
       { label: 'Avoid Sleep Inertia Guide', href: '/guides/how-to-avoid-sleep-inertia', note: 'Ultradian cycle science' },
     ],
@@ -450,6 +487,11 @@ export const TOOL_PAGES: ToolPageData[] = [
         question: 'What time of day is too late for a coffee nap?',
         answer:
           'Avoid coffee naps within 8–10 hours of your target bedtime (typically after 2:00 PM for most sleepers) so residual caffeine does not fragment deep sleep at night.',
+      },
+      {
+        question: 'Why does Coffee Nap include a 2-minute prep timer?',
+        answer:
+          'Drinking your coffee right before lying down (rather than sipping slowly beforehand) ensures caffeine crosses the blood-brain barrier right as your 20-minute nap ends.',
       },
     ],
     relatedLinks: [
@@ -503,8 +545,14 @@ export const TOOL_PAGES: ToolPageData[] = [
         answer:
           'Yes—many people drift off naturally during a 20-minute NSDR session, and the gentle return chime wakes you cleanly before deep sleep.',
       },
+      {
+        question: 'Does NSDR require browser voice audio to work?',
+        answer:
+          'No—you can uncheck Spoken Voice Cues and follow soft harmonic stage bells alongside live on-screen prompts or the full transcript.',
+      },
     ],
     relatedLinks: [
+      { label: 'What Is NSDR? Complete Guide', href: '/guides/what-is-nsdr-non-sleep-deep-rest', note: 'Beginner deep dive' },
       { label: '10-Minute NSDR', href: '/nsdr/10-minute-nsdr', note: 'Fast reset between meetings' },
       { label: '20-Minute NSDR', href: '/nsdr/20-minute-nsdr', note: 'Classic midday restoration' },
       { label: '30-Minute NSDR', href: '/nsdr/30-minute-nsdr', note: 'Deep recovery Yoga Nidra' },
@@ -537,6 +585,8 @@ export const TOOL_PAGES: ToolPageData[] = [
     scienceHeading: 'Why 10 minutes of physiological sighs + body scan works',
     scienceParagraphs: [
       'Double-inhale physiological sighs reinflate collapsed alveoli and trigger vagal slowing of heart rate within 2 to 3 breaths. Following that with a rapid top-to-bottom body scan gives your prefrontal cortex a concrete non-verbal task, interrupting work rumination.',
+      'Research on structured cyclic sighing shows that even 5 to 10 minutes of exhale-focused respiration lowers physiological arousal and improves mood more reliably than passive stillness alone.',
+      'This 10-minute preset pairs soft Pink Noise with gentle stage transition bells, plus optional browser voice guidance and a full readable transcript.',
     ],
     howToTitle: '10-minute rapid reset steps',
     howToSteps: [
@@ -550,8 +600,19 @@ export const TOOL_PAGES: ToolPageData[] = [
         answer:
           'Yes. Controlled breathing and deliberate muscular release noticeably reduce sympathetic arousal in under 10 minutes without disrupting your schedule.',
       },
+      {
+        question: 'Can I do 10-minute NSDR sitting at my desk?',
+        answer:
+          'Yes—reclining slightly or resting your head back works well if you cannot lie flat during an office break.',
+      },
+      {
+        question: 'Should I choose 10-minute NSDR or a 10-minute power nap?',
+        answer:
+          'Choose the 10-minute power nap if your eyes feel heavy and you fall asleep easily; choose 10-minute NSDR if your mind feels wired or anxious.',
+      },
     ],
     relatedLinks: [
+      { label: 'What Is NSDR? Complete Guide', href: '/guides/what-is-nsdr-non-sleep-deep-rest', note: 'How NSDR works' },
       { label: '20-Minute NSDR', href: '/nsdr/20-minute-nsdr', note: 'Deeper bilateral rotation' },
       { label: '10-Min Micro Power Nap', href: '/10-minute-power-nap-timer', note: 'Sleep-focused 10m timer' },
     ],
@@ -582,6 +643,8 @@ export const TOOL_PAGES: ToolPageData[] = [
     scienceHeading: 'Why 20 minutes is the benchmark for midday NSDR',
     scienceParagraphs: [
       'Twenty minutes gives your autonomic nervous system enough unhurried runway to move beyond surface breathing down into deep muscular heaviness and quiet awareness—similar to a 20-minute power nap without requiring sleep onset.',
+      'Moving attention sequentially across right arm, left arm, chest, and legs quiets verbal self-talk while our Harmonic Pad drone keeps background distractions soft.',
+      'At minute 18, the protocol eases smoothly into the Gentle Return stage so you return clear-headed with zero sleep inertia.',
     ],
     howToTitle: '20-minute NSDR session flow',
     howToSteps: [
@@ -595,8 +658,19 @@ export const TOOL_PAGES: ToolPageData[] = [
         answer:
           'Yes. Because NSDR does not rely on deep slow-wave sleep, you can use it at 4:00 PM or 5:00 PM without interfering with nighttime sleep.',
       },
+      {
+        question: 'How is 20-minute NSDR better than scrolling my phone on a break?',
+        answer:
+          'Scrolling keeps visual and dopaminergic circuits stimulated; 20 minutes of NSDR drops sensory load and heart rate so your focus actually resets.',
+      },
+      {
+        question: 'Can I replace the Harmonic Pad with Rain or Brown Noise?',
+        answer:
+          'Yes—tap any sound chip or Mix inside the player card to customize your background soundscape.',
+      },
     ],
     relatedLinks: [
+      { label: 'Power Nap vs. NSDR Guide', href: '/guides/power-nap-vs-nsdr', note: 'When to sleep vs. NSDR' },
       { label: '10-Minute NSDR', href: '/nsdr/10-minute-nsdr', note: 'Quick 10m version' },
       { label: '30-Minute NSDR', href: '/nsdr/30-minute-nsdr', note: 'Extended recovery' },
       { label: '20-Min Power Nap Timer', href: '/20-minute-power-nap-timer', note: 'Traditional nap mode' },
@@ -628,6 +702,8 @@ export const TOOL_PAGES: ToolPageData[] = [
     scienceHeading: 'All the depth of 30 minutes without the sleep inertia trap',
     scienceParagraphs: [
       'A 30-minute sleep nap frequently pulls you into slow-wave sleep right before the alarm rings. A 30-minute guided NSDR keeps you anchored in deliberate body-scan awareness so you emerge clear-headed even after intense mental or travel fatigue.',
+      'The extra 10 minutes over our 20-minute session expand the full-body rotation and stillness integration phases, making it ideal after poor sleep, long flights, or heavy creative sprints.',
+      'Paired with Warm Rain and Dim Screen mode, you get deep muscular release with zero post-session fog.',
     ],
     howToTitle: '30-minute deep recovery guide',
     howToSteps: [
@@ -641,8 +717,19 @@ export const TOOL_PAGES: ToolPageData[] = [
         answer:
           'Modern NSDR adapts core body-rotation and breath practices from Yoga Nidra into secular, neuroscience-aligned sessions without spiritual framing.',
       },
+      {
+        question: 'Why choose 30-minute NSDR over a 30-minute nap?',
+        answer:
+          'A 30-minute nap risks Stage N3 sleep inertia upon waking, whereas 30-minute NSDR leaves you alert immediately after the return bell.',
+      },
+      {
+        question: 'Can I use 30-minute NSDR before bed for insomnia?',
+        answer:
+          'Yes—many users run 30-minute NSDR in Dim Screen mode to downshift racing thoughts at bedtime.',
+      },
     ],
     relatedLinks: [
+      { label: 'What Is NSDR? Complete Guide', href: '/guides/what-is-nsdr-non-sleep-deep-rest', note: 'Beginner overview' },
       { label: '20-Minute NSDR', href: '/nsdr/20-minute-nsdr', note: 'Classic midday protocol' },
       { label: '30-Min Nap Timer', href: '/30-minute-nap-timer', note: 'Sleep nap advisory' },
     ],
@@ -686,8 +773,19 @@ export const TOOL_PAGES: ToolPageData[] = [
         answer:
           'No. The rain channel is synthesized live via Web Audio filtering, producing continuous non-repeating texture with zero seam clicks.',
       },
+      {
+        question: 'Can I add distant thunder or brown noise warmth to the rain?',
+        answer:
+          'Yes—tap Mix inside the timer card to blend Brown Noise under Warm Rain for a deeper storm-on-a-roof profile.',
+      },
+      {
+        question: 'Does the rain cut off abruptly when my nap ends?',
+        answer:
+          'No—rain gently fades downward first while your chosen wake tone (like Singing Bowl) rises over 30 seconds.',
+      },
     ],
     relatedLinks: [
+      { label: 'Brown vs. Pink vs. White Noise', href: '/guides/brown-vs-pink-vs-white-noise-for-naps', note: 'Sound masking science' },
       { label: 'Brown Noise Nap Timer', href: '/ambient/brown-noise-nap-timer', note: 'Deeper bass masking' },
       { label: 'Pink Noise Nap Timer', href: '/ambient/pink-noise-nap-timer', note: 'Balanced natural noise' },
       { label: 'Ocean Waves Nap Timer', href: '/ambient/ocean-waves-nap-timer', note: 'Slow breathing surf' },
@@ -732,8 +830,19 @@ export const TOOL_PAGES: ToolPageData[] = [
         answer:
           'Yes at moderate, comfortable volumes (roughly conversational level or lower). Never set noise masking loud enough to cause ear fatigue.',
       },
+      {
+        question: 'Why does brown noise block speech better than rain?',
+        answer:
+          'Its -6 dB/octave low-frequency curve covers the lower fundamental tones of voices, traffic rumble, and HVAC hum smoothly.',
+      },
+      {
+        question: 'Can I switch the timer preset while keeping brown noise on?',
+        answer:
+          'Yes—switch freely between 10m, 15m, 20m, 26m NASA, 90m, or Guided NSDR without losing your brown noise setting.',
+      },
     ],
     relatedLinks: [
+      { label: 'Brown vs. Pink vs. White Noise', href: '/guides/brown-vs-pink-vs-white-noise-for-naps', note: 'Color noise comparison' },
       { label: 'Pink Noise Nap Timer', href: '/ambient/pink-noise-nap-timer', note: 'Slightly brighter spectrum' },
       { label: 'Rain Nap Timer', href: '/ambient/rain-nap-timer', note: 'Natural rainfall texture' },
     ],
@@ -763,11 +872,14 @@ export const TOOL_PAGES: ToolPageData[] = [
     scienceHeading: 'How pink noise supports stable daytime rest',
     scienceParagraphs: [
       'Pink noise mirrors the 1/f spectral distribution common in natural wind and rustling leaves. Sleep studies exploring acoustic stimulation frequently favor pink noise over flat white noise because its gentle high-frequency roll-off sounds less harsh over headphones.',
+      'By softening abrupt sound spikes—like footsteps, notifications, or distant traffic—pink noise protects fragile Stage 1 sleep onset without burying you in heavy bass.',
+      'All pink noise in PowerNapTimer is synthesized directly via the Web Audio API, meaning zero audio downloads, offline readiness, and zero loop-seam clicks.',
     ],
     howToTitle: 'Tips for pink noise napping',
     howToSteps: [
       'Start with Pink Noise alone or blend 20% Ocean Surf via Mix ▾.',
       'Pick 20m or 26m NASA and tap Dim Screen.',
+      'Let the 30-second Singing Bowl ramp fade pink noise out gently at wakeup.',
     ],
     faqs: [
       {
@@ -775,8 +887,19 @@ export const TOOL_PAGES: ToolPageData[] = [
         answer:
           'Choose Brown Noise if you want deep bass warmth to mask loud traffic or voices; choose Pink Noise for a lighter, airy natural balance.',
       },
+      {
+        question: 'Does pink noise help with light afternoon sleep?',
+        answer:
+          'Yes—steady -3 dB/octave masking reduces auditory startle responses so you stay settled across 15–26 minute rest windows.',
+      },
+      {
+        question: 'Can I pair pink noise with Guided NSDR?',
+        answer:
+          'Yes—switch to the Guided NSDR tab above and Pink Noise automatically ducks gently whenever stage voice cues play.',
+      },
     ],
     relatedLinks: [
+      { label: 'Brown vs. Pink vs. White Noise', href: '/guides/brown-vs-pink-vs-white-noise-for-naps', note: 'Full acoustic comparison' },
       { label: 'Brown Noise Nap Timer', href: '/ambient/brown-noise-nap-timer', note: 'Deeper low-end rumble' },
       { label: '10-Minute NSDR', href: '/nsdr/10-minute-nsdr', note: 'Pink noise + guided rest' },
     ],
@@ -806,11 +929,14 @@ export const TOOL_PAGES: ToolPageData[] = [
     scienceHeading: 'Why rhythmic waves help pace slower exhalations',
     scienceParagraphs: [
       'Our Ocean Surf synthesizer modulates filtered pink and brown noise with a ~9-second tide swell—close to a calm 6-breaths-per-minute respiratory cadence that cues parasympathetic relaxation.',
+      'Unlike static drone sounds, slow wave swells give a restless mind a gentle, predictable rhythm to anchor on during the first 3 minutes of lying down.',
+      'At the end of your 20-minute or 90-minute nap, Ocean Surf fades cleanly downward while Morning Birdsong rises gradually over 30 seconds.',
     ],
     howToTitle: 'Taking an ocean-surf nap',
     howToSteps: [
       'Sync two or three slow breaths with the incoming and receding surf swell.',
-      'Select 20m or 90m Cycle and start your timer.',
+      'Select 20m or 90m Cycle and add a +5m buffer if you drift off slowly.',
+      'Engage Dim Screen mode in bright rooms and wake gently to Morning Birdsong.',
     ],
     faqs: [
       {
@@ -818,10 +944,21 @@ export const TOOL_PAGES: ToolPageData[] = [
         answer:
           'Yes—open Mix ▾ inside the timer card to layer Ocean Surf, Rain, Brown Noise, and Forest Air at independent volumes.',
       },
+      {
+        question: 'Why does the wave rhythm feel calming?',
+        answer:
+          'Slow ~9-second swells roughly match relaxed slow breathing rates, naturally encouraging longer, unhurried exhalations.',
+      },
+      {
+        question: 'Does Ocean Surf work offline?',
+        answer:
+          'Yes—like all soundscapes on PowerNapTimer, Ocean Surf is synthesized locally via the Web Audio API with zero external audio files.',
+      },
     ],
     relatedLinks: [
       { label: '90-Min Cycle Nap Timer', href: '/90-minute-sleep-cycle-nap-timer', note: 'Full recovery cycle' },
       { label: 'Rain Nap Timer', href: '/ambient/rain-nap-timer', note: 'Steady rainfall bed' },
+      { label: 'How to Fall Asleep Fast', href: '/guides/how-to-fall-asleep-fast-for-a-power-nap', note: 'Quick onset cues' },
     ],
   },
 ];

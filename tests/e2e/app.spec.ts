@@ -62,7 +62,14 @@ test.describe('PowerNapTimer E2E & Accessibility', () => {
   });
 
   test('spoke pages and calculator pass axe-core WCAG AA checks', async ({ page }) => {
-    for (const route of ['/', '/26-minute-nasa-nap-timer/', '/nsdr/20-minute-nsdr/', '/nap-calculator/']) {
+    for (const route of [
+      '/',
+      '/26-minute-nasa-nap-timer/',
+      '/nsdr/20-minute-nsdr/',
+      '/nap-calculator/',
+      '/guides/what-is-nsdr-non-sleep-deep-rest/',
+      '/faq/',
+    ]) {
       await page.goto(route);
       const results = await new AxeBuilder({
         page: page as unknown as ConstructorParameters<typeof AxeBuilder>[0]['page'],
